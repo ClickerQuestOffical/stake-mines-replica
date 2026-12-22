@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101e2a">
+  <meta name="description" content="Mines Lab is an unofficial, no-value educational simulation for exploring randomness and seed verification.">
+  <title>Mines Lab — Educational Simulation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Mines Lab home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy">
+          <strong>Mines Lab</strong>
+          <small>RANDOMNESS EXPLORER</small>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="demo-pill"><span class="status-dot"></span> EDUCATIONAL DEMO</span>
+        <span class="topbar-note">Unofficial · No value · No prizes</span>
+      </div>
+    </header>
+
+    <main id="main" class="game-layout">
+      <aside class="control-panel" aria-label="Game controls">
+        <div class="mode-switch" aria-label="Game mode">
+          <span class="mode-option is-active">Manual</span>
+          <span class="mode-option mode-disabled" aria-label="Automatic mode unavailable">Auto <span class="lock-mark" aria-hidden="true">×</span></span>
+        </div>
+
+        <div class="control-heading-row">
+          <label class="field-label" for="demo-indicator">Practice indicator</label>
+          <span class="micro-label">NO VALUE</span>
+        </div>
+        <div class="demo-indicator" id="demo-indicator" aria-label="No-value practice mode">
+          <span class="indicator-icon" aria-hidden="true">◇</span>
+          <span>Practice mode</span>
+          <span class="indicator-state">ON</span>
+        </div>
+        <p class="field-hint">This simulation has no balance or monetary features.</p>
+
+        <div class="control-divider"></div>
+
+        <div class="control-heading-row mine-label-row">
+          <label class="field-label" for="mine-count">Mines</label>
+          <span class="micro-label" id="mine-count-note">1 of 24</span>
+        </div>
+        <div class="select-wrap">
+          <select id="mine-count" class="select-control" aria-describedby="mine-count-note">
+            <option value="1" selected>1 mine</option>
+            <option value="2">2 mines</option>
+            <option value="3">3 mines</option>
+            <option value="4">4 mines</option>
+            <option value="5">5 mines</option>
+            <option value="6">6 mines</option>
+            <option value="7">7 mines</option>
+            <option value="8">8 mines</option>
+            <option value="9">9 mines</option>
+            <option value="10">10 mines</option>
+            <option value="11">11 mines</option>
+            <option value="12">12 mines</option>
+            <option value="13">13 mines</option>
+            <option value="14">14 mines</option>
+            <option value="15">15 mines</option>
+            <option value="16">16 mines</option>
+            <option value="17">17 mines</option>
+            <option value="18">18 mines</option>
+            <option value="19">19 mines</option>
+            <option value="20">20 mines</option>
+            <option value="21">21 mines</option>
+            <option value="22">22 mines</option>
+            <option value="23">23 mines</option>
+            <option value="24">24 mines</option>
+          </select>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </div>
+
+        <button id="new-round" class="primary-button" type="button">
+          <span class="button-spark" aria-hidden="true">✦</span>
+          <span>New Round</span>
+        </button>
+
+        <div class="side-status" aria-live="polite">
+          <span class="side-status-icon" aria-hidden="true">◈</span>
+          <span id="side-status-text">Ready to explore</span>
+        </div>
+
+        <div class="sidebar-footnote">
+          <span class="footnote-mark" aria-hidden="true">i</span>
+          <p>Educational simulation — no real money or prizes.</p>
+        </div>
+      </aside>
+
+      <section class="board-section" aria-label="Mines demonstration board">
+        <div class="board-topline">
+          <div>
+            <p class="eyebrow">DEMO ROUND</p>
+            <h1>Find the safe tiles</h1>
+          </div>
+          <div class="round-counter">
+            <span class="counter-label">SAFE TILES</span>
+            <strong id="safe-count">0 <i>/</i> 24</strong>
+          </div>
+        </div>
+
+        <div class="board-frame">
+          <div id="game-board" class="game-board" role="group" aria-label="5 by 5 Mines Lab board">
+            <!-- The 25 interactive tiles are created by script.js. -->
+          </div>
+        </div>
+
+        <div class="board-status" aria-live="polite" aria-atomic="true">
+          <span class="status-indicator" id="board-status-indicator"></span>
+          <span id="board-status-text">Press “New Round” to create a demo board.</span>
+        </div>
+
+        <div class="board-legend" aria-label="Tile legend">
+          <span><i class="legend-swatch covered-swatch"></i> Covered</span>
+          <span><i class="legend-swatch safe-swatch">◇</i> Safe tile</span>
+          <span><i class="legend-swatch mine-swatch">✹</i> Mine</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <div class="footer-left">
+        <button class="footer-icon-button" id="motion-toggle" type="button" aria-pressed="false" title="Toggle reduced motion" aria-label="Toggle reduced motion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5L10 13l-5.5-2L10 9l2-5.5Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+        </button>
+        <button class="footer-icon-button" id="info-open" type="button" title="About this demo" aria-label="About this demo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v6M12 7.4h.01"/></svg>
+        </button>
+        <span class="footer-divider"></span>
+        <span class="footer-project">MINES LAB <span>·</span> LOCAL SIMULATION</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-disclaimer">For learning and demonstration only</span>
+        <button class="fairness-button" id="fairness-open" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.2 8 10 4.6-1.8 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+          Fairness
+          <span class="fairness-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fairness modal -->
+  <div class="modal-backdrop" id="fairness-modal" aria-hidden="true">
+    <section class="modal-card fairness-card" role="dialog" aria-modal="true" aria-labelledby="fairness-title" tabindex="-1">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-title-icon" aria-hidden="true">⌘</span>
+          <h2 id="fairness-title">Fairness lab</h2>
+          <span class="modal-tag">LOCAL</span>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="fairness-modal" aria-label="Close fairness window">×</button>
+      </div>
+
+      <div class="tab-switch" role="tablist" aria-label="Fairness sections">
+        <button class="tab-button is-active" id="seeds-tab" type="button" role="tab" aria-selected="true" aria-controls="seeds-panel" data-tab="seeds">Seeds</button>
+        <button class="tab-button" id="verify-tab" type="button" role="tab" aria-selected="false" aria-controls="verify-panel" data-tab="verify">Verify</button>
+      </div>
+
+      <div class="modal-scroll-area">
+        <div class="tab-panel is-active" id="seeds-panel" role="tabpanel" aria-labelledby="seeds-tab">
+          <div class="seed-field-group">
+            <label class="seed-label" for="active-client-seed">Active Client Seed</label>
+            <div class="copy-field">
+              <input id="active-client-seed" type="text" readonly spellcheck="false" autocomplete="off">
+              <button class="copy-button" type="button" data-copy-input="active-client-seed" aria-label="Copy active client seed" title="Copy client seed"><span aria-hidden="true">▢</span></button>
+            </div>
+          </div>
+
+          <div class="seed-field-group">
+            <label class="seed-label" for="active-server-hash">Active Server Seed (Hashed)</label>
+            <div class="copy-field">
+              <input id="active-server-hash" type="text" readonly spellcheck="false" autocomplete="off">
+              <button class="copy-button" type="button" data-copy-input="active-server-hash" aria-label="Copy active server seed hash" title="Copy server seed hash"><span aria-hidden="true">▢</span></button>
+            </div>
+          </div>
+
+          <div class="seed-field-group rounds-field-group">
+            <label class="seed-label" for="rounds-with-pair">Total rounds made with pair</label>
+            <div class="static-value" id="rounds-with-pair">0</div>
+          </div>
+
+          <div class="rotate-section">
+            <h3>Rotate Seed Pair</h3>
+            <p class="section-subtitle">Start a fresh local seed pair. The previous pair can be inspected in Verify.</p>
+            <label class="seed-label" for="new-client-seed">New Client Seed <span class="required-star">*</span></label>
+            <div class="rotate-row">
+              <input id="new-client-seed" class="text-input" type="text" maxlength="64" spellcheck="false" autocomplete="off">
+              <button id="change-seed" class="change-button" type="button">Change</button>
+            </div>
+            <p class="inline-feedback" id="seed-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="local-note">
+            <span aria-hidden="true">ⓘ</span>
+            <p>This is a browser-only demonstration. The server seed is generated and stored locally, not by an independent operator. It does not establish the fairness of any outside game.</p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="verify-panel" role="tabpanel" aria-labelledby="verify-tab" hidden>
+          <div class="verify-intro">
+            <h3>Verify a seed pair</h3>
+            <p>Recalculate the server-seed hash and reproduce the same demo mine positions from the supplied inputs.</p>
+          </div>
+
+          <div class="verify-load-row">
+            <label class="seed-label" for="saved-pair-select">Saved previous pairs</label>
+            <select id="saved-pair-select" class="text-input verify-select">
+              <option value="">No previous pair saved yet</option>
+            </select>
+            <button id="load-pair" class="subtle-button" type="button">Load selected</button>
+          </div>
+
+          <div class="verify-grid">
+            <div class="verify-field full-field">
+              <label class="seed-label" for="verify-server-seed">Previous Server Seed</label>
+              <div class="copy-field compact-copy-field">
+                <input id="verify-server-seed" type="text" spellcheck="false" autocomplete="off" placeholder="Paste the revealed server seed">
+                <button class="copy-button" type="button" data-copy-input="verify-server-seed" aria-label="Copy server seed"><span aria-hidden="true">▢</span></button>
+              </div>
+            </div>
+            <div class="verify-field full-field">
+              <label class="seed-label" for="verify-server-hash">Previous Server Seed Hash</label>
+              <div class="copy-field compact-copy-field">
+                <input id="verify-server-hash" type="text" spellcheck="false" autocomplete="off" placeholder="Paste the published SHA-256 hash">
+                <button class="copy-button" type="button" data-copy-input="verify-server-hash" aria-label="Copy published hash"><span aria-hidden="true">▢</span></button>
+              </div>
+            </div>
+            <div class="verify-field full-field">
+              <label class="seed-label" for="verify-client-seed">Client Seed</label>
+              <input id="verify-client-seed" class="text-input" type="text" spellcheck="false" autocomplete="off" placeholder="Client seed used for the round">
+            </div>
+            <div class="verify-field">
+              <label class="seed-label" for="verify-nonce">Round Nonce</label>
+              <input id="verify-nonce" class="text-input" type="number" min="1" step="1" value="1" inputmode="numeric">
+            </div>
+            <div class="verify-field">
+              <label class="seed-label" for="verify-mine-count">Mine Count</label>
+              <select id="verify-mine-count" class="text-input">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+                <option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                <option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option>
+                <option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option>
+                <option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="verify-button" class="verify-button" type="button">Verify</button>
+          <div class="verify-result" id="verify-result" aria-live="polite" hidden>
+            <div class="verify-result-heading"><span class="verify-result-icon" id="verify-result-icon">✓</span><strong id="verify-result-title">Verification result</strong></div>
+            <p id="verify-result-message"></p>
+            <div class="mine-position-wrap" id="mine-position-wrap" hidden>
+              <span class="seed-label">Recreated mine tile numbers</span>
+              <div class="mine-position-list" id="mine-position-list"></div>
+              <span class="verify-footnote">Tile numbering starts at 1, from left to right and top to bottom.</span>
+            </div>
+          </div>
+          <div class="local-note verify-note">
+            <span aria-hidden="true">ⓘ</span>
+            <p>Passing this check confirms only that these local inputs reproduce this demo's commitment and algorithm. It is not an audit of an external service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- About modal -->
+  <div class="modal-backdrop" id="info-modal" aria-hidden="true">
+    <section class="modal-card info-card" role="dialog" aria-modal="true" aria-labelledby="info-title" tabindex="-1">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><span class="modal-title-icon info-title-icon" aria-hidden="true">i</span><h2 id="info-title">About Mines Lab</h2></div>
+        <button class="modal-close" type="button" data-close-modal="info-modal" aria-label="Close information window">×</button>
+      </div>
+      <div class="info-content">
+        <p><strong>Mines Lab</strong> is an unofficial educational interface for exploring random outcomes, cryptographic commitments, and why a supposed “predictor” cannot know the next result from a past board.</p>
+        <div class="info-callout"><strong>No wagering.</strong> There are no deposits, withdrawals, prizes, purchases, accounts, or real-value points.</div>
+        <p>All seed generation, hashing, and board calculations happen in this browser. The active server seed is not hidden from the person running this page, so this is a learning example—not a production fairness service.</p>
+        <p class="info-last-line">Mines Lab is not affiliated with or endorsed by Stake or any gambling operator.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
